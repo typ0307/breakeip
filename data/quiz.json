@@ -1,0 +1,261 @@
+[
+  {
+    "id": "q-db-01",
+    "category": "db-theory",
+    "question": "기본키가 될 수 있는 속성 집합 중 유일성과 최소성을 모두 만족하는 키는?",
+    "answer": "후보키",
+    "explanation": "후보키는 유일성과 최소성을 모두 만족한다. 슈퍼키는 최소성을 요구하지 않는다."
+  },
+  {
+    "id": "q-db-02",
+    "category": "db-theory",
+    "question": "복합키의 일부 속성에만 종속되는 현상을 제거하는 정규형은?",
+    "answer": "2NF",
+    "explanation": "2NF는 부분 함수 종속을 제거한다."
+  },
+  {
+    "id": "q-db-03",
+    "category": "db-theory",
+    "question": "트랜잭션이 전부 실행되거나 전부 취소되어야 한다는 ACID 성질은?",
+    "answer": "원자성",
+    "explanation": "Atomicity는 all-or-nothing 성질이다."
+  },
+  {
+    "id": "q-db-04",
+    "category": "db-theory",
+    "question": "관계대수에서 조건에 맞는 행을 선택하는 연산은?",
+    "answer": "셀렉션",
+    "explanation": "셀렉션은 행, 프로젝션은 열을 선택한다."
+  },
+  {
+    "id": "q-dev-01",
+    "category": "dev-env",
+    "question": "분산형 버전 관리 도구로 로컬에도 전체 이력을 보관하는 것은?",
+    "answer": "Git",
+    "explanation": "Git은 분산형, SVN은 중앙집중형이다."
+  },
+  {
+    "id": "q-dev-02",
+    "category": "dev-env",
+    "question": "객체 생성과 생명주기 관리를 프레임워크가 담당하는 개념은?",
+    "answer": "IoC(제어의 역전)",
+    "explanation": "Spring의 핵심 개념 중 하나이다."
+  },
+  {
+    "id": "q-algo-01",
+    "category": "algorithm",
+    "question": "나중에 삽입된 데이터가 먼저 삭제되는 자료구조는?",
+    "answer": "스택",
+    "explanation": "스택은 LIFO 구조이다."
+  },
+  {
+    "id": "q-algo-02",
+    "category": "algorithm",
+    "question": "정렬된 배열에서 중간값과 비교하며 탐색 범위를 절반씩 줄이는 탐색은?",
+    "answer": "이진 탐색",
+    "explanation": "이진 탐색은 정렬이 전제이며 시간 복잡도는 O(log n)이다."
+  },
+  {
+    "id": "q-algo-03",
+    "category": "algorithm",
+    "question": "이진 탐색 트리를 중위 순회하면 어떤 순서가 되는가?",
+    "answer": "오름차순",
+    "explanation": "왼쪽 < 부모 < 오른쪽 규칙 때문에 중위 순회는 정렬 순서가 된다."
+  },
+  {
+    "id": "q-sec-01",
+    "category": "interface-security",
+    "question": "사용자의 역할에 따라 접근 권한을 부여하는 접근통제 방식은?",
+    "answer": "RBAC",
+    "explanation": "Role Based Access Control이다."
+  },
+  {
+    "id": "q-sec-02",
+    "category": "interface-security",
+    "question": "악성 스크립트를 웹페이지에 삽입해 사용자 브라우저에서 실행시키는 공격은?",
+    "answer": "XSS",
+    "explanation": "크로스 사이트 스크립팅이다."
+  },
+  {
+    "id": "q-net-01",
+    "category": "os-network",
+    "question": "도메인 이름을 IP 주소로 변환하는 프로토콜은?",
+    "answer": "DNS",
+    "explanation": "DNS 기본 포트는 53이다."
+  },
+  {
+    "id": "q-net-02",
+    "category": "os-network",
+    "question": "TCP 연결을 맺는 3-way Handshake의 마지막 단계는?",
+    "answer": "ACK",
+    "explanation": "SYN → SYN+ACK → ACK 순서이다."
+  },
+  {
+    "id": "q-sql-01",
+    "category": "sql",
+    "question": "GROUP BY 이후 집계 결과에 조건을 거는 절은?",
+    "answer": "HAVING",
+    "explanation": "WHERE는 그룹화 전, HAVING은 그룹화 후 조건이다."
+  },
+  {
+    "id": "q-sql-02",
+    "category": "sql",
+    "question": "동순위 다음 순위를 건너뛰지 않는 윈도우 함수는?",
+    "answer": "DENSE_RANK()",
+    "explanation": "RANK는 1,1,3이 되고 DENSE_RANK는 1,1,2가 된다."
+  },
+  {
+    "id": "q-sql-03",
+    "category": "sql",
+    "question": "테이블 이벤트 발생 시 자동 실행되는 저장 로직은?",
+    "answer": "트리거",
+    "explanation": "트리거는 직접 호출보다 이벤트에 의해 실행된다."
+  },
+  {
+    "id": "q-req-01",
+    "category": "requirements",
+    "question": "위험 분석을 반복하는 개발 모델은?",
+    "answer": "나선형 모델",
+    "explanation": "나선형 모델은 계획, 위험 분석, 개발, 평가를 반복한다."
+  },
+  {
+    "id": "q-req-02",
+    "category": "requirements",
+    "question": "짝 프로그래밍과 테스트 주도 개발을 강조하는 방법론은?",
+    "answer": "XP",
+    "explanation": "XP는 애자일 방법론 중 하나이다."
+  },
+  {
+    "id": "q-design-01",
+    "category": "design",
+    "question": "모듈 간 결합도가 가장 낮고 바람직한 형태는?",
+    "answer": "자료 결합도",
+    "explanation": "필요한 데이터만 매개변수로 전달한다."
+  },
+  {
+    "id": "q-design-02",
+    "category": "design",
+    "question": "하나의 기능만 수행하는 가장 바람직한 응집도는?",
+    "answer": "기능 응집도",
+    "explanation": "응집도는 높을수록 좋다."
+  },
+  {
+    "id": "q-design-03",
+    "category": "design",
+    "question": "인스턴스를 하나만 유지하는 디자인 패턴은?",
+    "answer": "싱글턴",
+    "explanation": "생성 패턴에 속한다."
+  },
+  {
+    "id": "q-design-04",
+    "category": "design",
+    "question": "객체 간 메시지 흐름을 시간 순서로 표현하는 UML 다이어그램은?",
+    "answer": "시퀀스 다이어그램",
+    "explanation": "행위 다이어그램에 속한다."
+  },
+  {
+    "id": "q-test-01",
+    "category": "test",
+    "question": "입력 범위를 대표 그룹으로 나누는 블랙박스 기법은?",
+    "answer": "동등 분할",
+    "explanation": "경계값 분석과 함께 자주 나온다."
+  },
+  {
+    "id": "q-test-02",
+    "category": "test",
+    "question": "하향식 통합 테스트에서 하위 모듈을 대신하는 임시 모듈은?",
+    "answer": "테스트 스텁",
+    "explanation": "상향식에서는 테스트 드라이버를 쓴다."
+  },
+  {
+    "id": "q-test-03",
+    "category": "test",
+    "question": "조건식의 참과 거짓 결과를 모두 실행하는 커버리지는?",
+    "answer": "결정 커버리지",
+    "explanation": "분기 커버리지라고도 한다."
+  },
+  {
+    "id": "q-calc-01",
+    "category": "os-network",
+    "question": "도착 0, 실행 5, 종료 9인 작업의 대기 시간은?",
+    "answer": "4",
+    "explanation": "반환 시간 9에서 실행 시간 5를 빼면 4이다."
+  },
+  {
+    "id": "q-calc-02",
+    "category": "os-network",
+    "question": "가장 오래 사용되지 않은 페이지를 교체하는 방식은?",
+    "answer": "LRU",
+    "explanation": "Least Recently Used이다."
+  },
+  {
+    "id": "q-calc-03",
+    "category": "os-network",
+    "question": "호스트 비트가 6개일 때 사용 가능한 호스트 수는?",
+    "answer": "62",
+    "explanation": "2^6-2=62이다."
+  },
+  {
+    "id": "q-c-01",
+    "category": "c",
+    "question": "C에서 배열 arr의 arr[i]와 같은 포인터 표현은?",
+    "answer": "*(arr + i)",
+    "explanation": "배열 이름은 첫 원소 주소처럼 동작한다."
+  },
+  {
+    "id": "q-java-01",
+    "category": "java",
+    "question": "Java에서 문자열 내용을 비교할 때 쓰는 메서드는?",
+    "answer": "equals()",
+    "explanation": "==는 참조 비교이다."
+  },
+  {
+    "id": "q-py-01",
+    "category": "python",
+    "question": "Python에서 a=[0,1,2,3,4]일 때 a[1:4]의 결과는?",
+    "answer": "[1, 2, 3]",
+    "explanation": "슬라이싱 끝 인덱스는 포함하지 않는다."
+  },
+  {
+    "id": "q-py-02",
+    "category": "python",
+    "question": "중복을 허용하지 않는 Python 자료구조는?",
+    "answer": "집합(set)",
+    "explanation": "딕셔너리 키도 중복되지 않지만 집합 자체가 대표적이다."
+  },
+  {
+    "id": "q-db-05",
+    "category": "db-theory",
+    "question": "기본키는 NULL일 수 없다는 무결성은?",
+    "answer": "개체 무결성",
+    "explanation": "기본키의 유일성과도 연결된다."
+  },
+  {
+    "id": "q-sql-04",
+    "category": "sql",
+    "question": "왼쪽 테이블 행을 모두 유지하는 조인은?",
+    "answer": "LEFT OUTER JOIN",
+    "explanation": "오른쪽에 맞는 행이 없으면 NULL이 채워진다."
+  },
+  {
+    "id": "q-sql-05",
+    "category": "sql",
+    "question": "NULL인지 검사할 때 쓰는 표현은?",
+    "answer": "IS NULL",
+    "explanation": "= NULL로 비교하지 않는다."
+  },
+  {
+    "id": "q-sec-03",
+    "category": "interface-security",
+    "question": "로그인된 사용자의 권한으로 원치 않는 요청을 보내는 공격은?",
+    "answer": "CSRF",
+    "explanation": "사이트 간 요청 위조이다."
+  },
+  {
+    "id": "q-net-03",
+    "category": "os-network",
+    "question": "IP 주소로 MAC 주소를 찾는 프로토콜은?",
+    "answer": "ARP",
+    "explanation": "반대로 MAC으로 IP를 찾는 것은 RARP이다."
+  }
+]

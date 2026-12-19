@@ -1,0 +1,169 @@
+{
+  "site_name": "정보처리기사 실기 학습",
+  "menus": [
+    {
+      "id": "home",
+      "label": "홈"
+    },
+    {
+      "id": "theory",
+      "label": "핵심이론"
+    },
+    {
+      "id": "programming",
+      "label": "프로그래밍·SQL"
+    },
+    {
+      "id": "past",
+      "label": "기출 해설"
+    },
+    {
+      "id": "mock",
+      "label": "실전 모의고사"
+    },
+    {
+      "id": "review",
+      "label": "복습"
+    },
+    {
+      "id": "search",
+      "label": "검색"
+    }
+  ],
+  "categories": [
+    {
+      "id": "requirements",
+      "label": "요구사항·방법론",
+      "source": "키워드 핵심이론 1강"
+    },
+    {
+      "id": "design",
+      "label": "설계·UML·패턴",
+      "source": "키워드 핵심이론 2강"
+    },
+    {
+      "id": "interface-security",
+      "label": "인터페이스·보안",
+      "source": "키워드 핵심이론 3강, 보완 04"
+    },
+    {
+      "id": "test",
+      "label": "테스트",
+      "source": "키워드 핵심이론 4강, 10강"
+    },
+    {
+      "id": "os-network",
+      "label": "OS·네트워크",
+      "source": "키워드 핵심이론 5강, 7~9강, 보완 04"
+    },
+    {
+      "id": "new-tech",
+      "label": "신기술 용어",
+      "source": "키워드 핵심이론 6강"
+    },
+    {
+      "id": "c",
+      "label": "C",
+      "source": "프로그래밍+데이터 1~5강"
+    },
+    {
+      "id": "java",
+      "label": "Java",
+      "source": "프로그래밍+데이터 6~9강"
+    },
+    {
+      "id": "python",
+      "label": "Python",
+      "source": "프로그래밍+데이터 10~12강, Python 입문특강"
+    },
+    {
+      "id": "sql",
+      "label": "SQL",
+      "source": "프로그래밍+데이터 13~15강, 보완 05"
+    },
+    {
+      "id": "db-theory",
+      "label": "DB 이론",
+      "source": "보완 01"
+    },
+    {
+      "id": "dev-env",
+      "label": "개발 환경",
+      "source": "보완 02"
+    },
+    {
+      "id": "algorithm",
+      "label": "자료구조·알고리즘",
+      "source": "보완 03"
+    }
+  ],
+  "existing_materials": [
+    {
+      "group": "홍순구 프로그래밍+데이터 속성 특강",
+      "count": 15,
+      "path": "hong-soon-gu-programming-data"
+    },
+    {
+      "group": "Python 입문특강",
+      "count": 1,
+      "path": "programming-intro"
+    },
+    {
+      "group": "홍순구 기출문제 풀이+해설 1~5회",
+      "count": 5,
+      "path": "hong-soon-gu-gichul"
+    },
+    {
+      "group": "홍순구 실전 모의고사 1~5회",
+      "count": 10,
+      "path": "hong-soon-gu-mock"
+    },
+    {
+      "group": "홍순구 키워드 핵심이론 1~10강",
+      "count": 10,
+      "path": "hong-soon-gu-keyword-theory"
+    }
+  ],
+  "supplements": [
+    {
+      "id": "db-theory",
+      "title": "DB 이론 보완",
+      "file": "01-db-theory.md"
+    },
+    {
+      "id": "dev-environment",
+      "title": "개발 환경 보완",
+      "file": "02-dev-environment.md"
+    },
+    {
+      "id": "data-structure-algorithm",
+      "title": "자료구조·알고리즘 보완",
+      "file": "03-data-structure-algorithm.md"
+    },
+    {
+      "id": "security-network",
+      "title": "보안·네트워크 보완",
+      "file": "04-security-network.md"
+    },
+    {
+      "id": "sql-advanced",
+      "title": "SQL 심화 보완",
+      "file": "05-sql-advanced.md"
+    },
+    {
+      "id": "requirements-design",
+      "title": "요구사항·설계 보완",
+      "file": "06-requirements-design.md"
+    },
+    {
+      "id": "test-calculation",
+      "title": "테스트·계산 보완",
+      "file": "07-test-calculation.md"
+    },
+    {
+      "id": "programming-traps",
+      "title": "프로그래밍 코드 함정 보완",
+      "file": "08-programming-traps.md"
+    }
+  ]
+}
