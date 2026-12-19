@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+    <stop offset="0" stop-color="#0b0e1a"/><stop offset="1" stop-color="#2b1e63"/>
+  </linearGradient></defs>
+  <rect width="1200" height="630" fill="url(#g)"/>
+  <text x="80" y="240" font-family="sans-serif" font-size="110" font-weight="bold" fill="#f2f4ff">정뽀 BREAKEIP</text>
+  <text x="84" y="350" font-family="sans-serif" font-size="52" fill="#22d3ee">정보처리기사 실기 강의 정리</text>
+  <text x="84" y="440" font-family="sans-serif" font-size="38" fill="#a7aec7">핵심이론 · 프로그래밍+데이터 · 기출 · 모의고사</text>
+</svg>
