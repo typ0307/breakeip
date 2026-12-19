@@ -1,253 +1,169 @@
+"use strict";
 const $ = (s) => document.querySelector(s);
-const $$ = (s) => [...document.querySelectorAll(s)];
-const LS_KEY = "breakeip-progress-v1";
-let progress = loadProgress();
-let flashcards = [], quiz = [], taxonomy = null, theoryDocs = [];
-let flashList = [], flashIdx = 0, flashFlipped = false;
-let quizList = [], quizIdx = 0;
-let currentTheory = null;
+const app = $("#app");
+const LS_DONE = "breakeip-done-v2";
+const LS_LAST = "breakeip-last-v2";
+let DATA = null;
+let view = { name: "home", series: "theory", lectureId: null, query: "" };
 
-const FALLBACK_LABELS = {
-  "db-theory":"DB 이론","dev-env":"개발 환경","algorithm":"자료구조·알고리즘",
-  "interface-security":"인터페이스·보안","os-network":"OS·네트워크","sql":"SQL",
-  "requirements":"요구사항·방법론","design":"설계·UML·패턴","test":"테스트",
-  "c":"C","java":"Java","python":"Python","new-tech":"신기술 용어"
-};
-function label(id){
-  const c = taxonomy?.categories?.find(x=>x.id===id);
-  return c ? c.label : (FALLBACK_LABELS[id] || id);
-}
-function loadProgress(){
-  try{ return JSON.parse(localStorage.getItem(LS_KEY)) || {known:{},unknown:{},quiz:{},theoryRead:{}}; }
-  catch{ return {known:{},unknown:{},quiz:{},theoryRead:{}}; }
-}
-function saveProgress(){ localStorage.setItem(LS_KEY, JSON.stringify(progress)); renderProgress(); }
-function esc(s){ return String(s??"").replace(/[&<>"']/g, m=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[m])); }
+const done = () => { try { return new Set(JSON.parse(localStorage.getItem(LS_DONE) || "[]")); } catch { return new Set(); } };
+const saveDone = (set) => localStorage.setItem(LS_DONE, JSON.stringify([...set]));
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const seriesOf = (id) => DATA.series.find((s) => s.id === id);
+const lecturesOf = (sid) => DATA.lectures.filter((l) => l.series === sid);
+const lectureById = (id) => DATA.lectures.find((l) => l.id === id);
 
-function showView(name){
-  $$(".view").forEach(v=>v.classList.toggle("active", v.id==="view-"+name));
-  $$(".tabs button").forEach(b=>b.classList.toggle("active", b.dataset.view===name));
-  window.scrollTo({top:0,behavior:"smooth"});
+function progressOf(list) {
+  const d = done();
+  const n = list.filter((l) => d.has(l.id)).length;
+  return { n, total: list.length, pct: list.length ? Math.round((n / list.length) * 100) : 0 };
 }
-$$(".tabs button").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.view)));
-$$("[data-goto]").forEach(b=>b.addEventListener("click",()=>showView(b.dataset.goto)));
-
-async function init(){
-  const [fc,qz,tx] = await Promise.all([
-    fetch("data/flashcards.json").then(r=>r.json()),
-    fetch("data/quiz.json").then(r=>r.json()),
-    fetch("data/taxonomy.json").then(r=>r.json())
-  ]);
-  flashcards = fc; quiz = qz; taxonomy = tx;
-  theoryDocs = await Promise.all(tx.supplements.map(async s=>{
-    const text = await fetch("data/theory/"+s.file).then(r=>r.text());
-    return {...s, text};
-  }));
-  $("#home-flash-count").textContent = flashcards.length;
-  $("#home-quiz-count").textContent = quiz.length;
-  renderCategories(); renderTheoryLists(); setupFilters();
-  flashList = [...flashcards]; quizList = [...quiz];
-  renderFlash(); renderQuiz(); renderProgress(); renderWrong();
+function bar(p) {
+  return `<div class="bar" role="progressbar" aria-valuenow="${p.pct}" aria-valuemin="0" aria-valuemax="100"><span style="width:${p.pct}%"></span></div>`;
 }
-function renderCategories(){
-  const counts = {};
-  [...flashcards,...quiz].forEach(x=>counts[x.category]=(counts[x.category]||0)+1);
-  $("#category-list").innerHTML = Object.keys(counts).sort()
-    .map(id=>`<li>${esc(label(id))}<span>${counts[id]}개</span></li>`).join("");
-}
-function theoryItemHTML(doc){
-  const done = progress.theoryRead[doc.id] ? " done" : "";
-  const mark = progress.theoryRead[doc.id] ? " · 읽음 ✓" : "";
-  return `<button class="theory-item${done}" data-theory="${esc(doc.id)}"><strong>${esc(doc.title)}</strong><span>${esc(doc.file)}${mark}</span></button>`;
-}
-function renderTheoryLists(){
-  const html = theoryDocs.map(theoryItemHTML).join("");
-  $("#theory-list").innerHTML = html;
-  $("#home-theory-list").innerHTML = html;
-  $$("[data-theory]").forEach(b=>b.addEventListener("click",()=>openTheory(b.dataset.theory)));
-}
-function mdToHtml(md){
-  const lines = md.split(/\r?\n/); let html="", inList=false, inCode=false, code=[];
-  const inline = s => esc(s)
-    .replace(/\*\*([^*]+)\*\*/g,"<strong>$1</strong>")
-    .replace(/`([^`]+)`/g,"<code>$1</code>");
-  const closeList = ()=>{ if(inList){ html+="</ul>"; inList=false; } };
-  for(const line of lines){
-    if(line.trim().startsWith("```")){
-      if(inCode){ html += `<pre><code>${esc(code.join("\n"))}</code></pre>`; code=[]; inCode=false; }
-      else { closeList(); inCode=true; }
-      continue;
-    }
-    if(inCode){ code.push(line); continue; }
-    const h = line.match(/^(#{1,4})\s+(.*)/);
-    if(h){ closeList(); const lv=h[1].length; html+=`<h${lv}>${inline(h[2])}</h${lv}>`; continue; }
-    const li = line.match(/^\s*[-*]\s+(.*)/);
-    if(li){ if(!inList){ html+="<ul>"; inList=true; } html+=`<li>${inline(li[1])}</li>`; continue; }
-    if(!line.trim()){ closeList(); continue; }
-    closeList(); html+=`<p>${inline(line)}</p>`;
-  }
-  closeList();
-  if(inCode) html += `<pre><code>${esc(code.join("\n"))}</code></pre>`;
-  return html;
-}
-function openTheory(id){
-  currentTheory = theoryDocs.find(d=>d.id===id);
-  if(!currentTheory) return;
-  showView("theory");
-  $("#theory-list").hidden = true;
-  $("#theory-reader").hidden = false;
-  $("#theory-content").innerHTML = mdToHtml(currentTheory.text);
-  $("#theory-done").textContent = progress.theoryRead[id] ? "읽음 표시됨 ✓" : "읽음 표시";
-}
-$("#theory-back").addEventListener("click",()=>{
-  $("#theory-reader").hidden = true; $("#theory-list").hidden = false;
-});
-$("#theory-done").addEventListener("click",()=>{
-  if(!currentTheory) return;
-  progress.theoryRead[currentTheory.id] = true; saveProgress(); renderTheoryLists();
-  $("#theory-done").textContent = "읽음 표시됨 ✓";
-});
-
-function setupFilters(){
-  const mk = (sel, items)=>{
-    const cats = [...new Set(items.map(x=>x.category))].sort();
-    sel.innerHTML = `<option value="">전체 분야</option>` + cats.map(c=>`<option value="${esc(c)}">${esc(label(c))}</option>`).join("");
-  };
-  mk($("#flash-filter"), flashcards); mk($("#quiz-filter"), quiz);
-  $("#flash-filter").addEventListener("change",e=>{
-    const v=e.target.value; flashList = v?flashcards.filter(x=>x.category===v):[...flashcards];
-    flashIdx=0; flashFlipped=false; renderFlash();
-  });
-  $("#quiz-filter").addEventListener("change",e=>{
-    const v=e.target.value; quizList = v?quiz.filter(x=>x.category===v):[...quiz];
-    quizIdx=0; renderQuiz();
+function setNav() {
+  document.querySelectorAll("[data-nav]").forEach((b) => {
+    const active = b.dataset.nav === view.name || (view.name === "detail" && b.dataset.nav === "list");
+    b.classList.toggle("active", active);
   });
 }
-function renderFlash(){
-  const card = flashList[flashIdx];
-  if(!card){ $("#flash-text").textContent="카드가 없습니다."; return; }
-  $("#flash-category").textContent = label(card.category);
-  $("#flash-text").textContent = flashFlipped ? card.back : card.front;
-  $("#flash-card").classList.toggle("flipped", flashFlipped);
-  $("#flash-counter").textContent = `${flashIdx+1} / ${flashList.length}`;
-  const st = progress.known[card.id] ? "아는 것으로 표시됨 ✓" : progress.unknown[card.id] ? "모르는 것으로 표시됨" : "아직 표시 안 함";
-  $("#flash-status").textContent = st;
-}
-function flipFlash(){ flashFlipped=!flashFlipped; renderFlash(); }
-$("#flash-card").addEventListener("click",flipFlash);
-$("#flash-card").addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); flipFlash(); }});
-$("#flash-next").addEventListener("click",()=>{ flashIdx=(flashIdx+1)%flashList.length; flashFlipped=false; renderFlash(); });
-$("#flash-prev").addEventListener("click",()=>{ flashIdx=(flashIdx-1+flashList.length)%flashList.length; flashFlipped=false; renderFlash(); });
-$("#flash-shuffle").addEventListener("click",()=>{
-  flashList.sort(()=>Math.random()-.5); flashIdx=0; flashFlipped=false; renderFlash();
-});
-$("#flash-known").addEventListener("click",()=>{
-  const c=flashList[flashIdx]; progress.known[c.id]=true; delete progress.unknown[c.id]; saveProgress();
-  flashIdx=(flashIdx+1)%flashList.length; flashFlipped=false; renderFlash();
-});
-$("#flash-unknown").addEventListener("click",()=>{
-  const c=flashList[flashIdx]; progress.unknown[c.id]=true; delete progress.known[c.id]; saveProgress();
-  flashIdx=(flashIdx+1)%flashList.length; flashFlipped=false; renderFlash();
-});
+function go(next) { view = { ...view, ...next }; render(); window.scrollTo({ top: 0 }); }
 
-function normalize(s){ return String(s||"").trim().toLowerCase().replace(/\s+/g,""); }
-function renderQuiz(){
-  const q = quizList[quizIdx];
-  if(!q) return;
-  $("#quiz-category").textContent = label(q.category);
-  $("#quiz-question").textContent = q.question;
-  $("#quiz-counter").textContent = `${quizIdx+1} / ${quizList.length}`;
-  $("#quiz-answer").value = progress.quiz[q.id]?.given || "";
-  const r = $("#quiz-result");
-  if(progress.quiz[q.id]){
-    const rec = progress.quiz[q.id];
-    r.hidden=false; r.className = rec.correct ? "correct" : "wrong";
-    r.innerHTML = `<strong>${rec.correct?"정답입니다 ✓":"오답입니다"}</strong><br>정답: ${esc(q.answer)}<br>${esc(q.explanation)}`;
-  } else { r.hidden=true; r.innerHTML=""; }
-  renderScore();
-}
-function renderScore(){
-  const done = Object.values(progress.quiz);
-  const correct = done.filter(x=>x.correct).length;
-  $("#quiz-score").textContent = `점수 ${correct} / ${quiz.length} (푼 문제 ${done.length})`;
-}
-function checkQuiz(showOnly=false){
-  const q = quizList[quizIdx]; if(!q) return;
-  const given = $("#quiz-answer").value;
-  const correct = !showOnly && normalize(given) === normalize(q.answer);
-  if(!showOnly) progress.quiz[q.id] = {correct, given};
-  else if(!progress.quiz[q.id]) progress.quiz[q.id] = {correct:false, given:"(답 보기)"};
-  saveProgress(); renderQuiz(); renderWrong();
-}
-$("#quiz-check").addEventListener("click",()=>checkQuiz(false));
-$("#quiz-show").addEventListener("click",()=>checkQuiz(true));
-$("#quiz-answer").addEventListener("keydown",e=>{ if(e.key==="Enter") checkQuiz(false); });
-$("#quiz-next").addEventListener("click",()=>{ quizIdx=(quizIdx+1)%quizList.length; renderQuiz(); });
-$("#quiz-prev").addEventListener("click",()=>{ quizIdx=(quizIdx-1+quizList.length)%quizList.length; renderQuiz(); });
-function renderWrong(){
-  const wrong = quiz.filter(q=>progress.quiz[q.id] && !progress.quiz[q.id].correct);
-  $("#wrong-list").innerHTML = wrong.length
-    ? wrong.map(q=>`<li><strong>${esc(label(q.category))}</strong> ${esc(q.question)}<br><span class="muted">정답: ${esc(q.answer)}</span></li>`).join("")
-    : `<li class="muted">아직 오답이 없습니다.</li>`;
+function renderHome() {
+  const all = progressOf(DATA.lectures);
+  const lastId = localStorage.getItem(LS_LAST);
+  const last = lastId ? lectureById(lastId) : null;
+  app.innerHTML = `
+    <section class="hero">
+      <p class="eyebrow">정보처리기사 실기 · 강의 자료 PPT 41개 정리</p>
+      <h1>정처기 뽀개기,<br>강의 순서대로 한 판씩.</h1>
+      <p class="sub">핵심이론 10강 · 프로그래밍+데이터 15강 · Python 입문 · 기출 5회 · 모의고사 5회</p>
+      <div class="overall">
+        <div class="overall-head"><strong>전체 진도</strong><span>${all.n} / ${all.total}강 완료 · ${all.pct}%</span></div>
+        ${bar(all)}
+      </div>
+      ${last ? `<button class="continue" data-open="${last.id}" type="button">이어서 보기 — ${esc(last.title)} →</button>` : ""}
+    </section>
+    <section class="series-grid" aria-label="시리즈 목록">
+      ${DATA.series.map((s) => {
+        const p = progressOf(lecturesOf(s.id));
+        return `<button class="series-card" data-series="${s.id}" type="button">
+          <span class="series-name">${esc(s.name)}</span>
+          <span class="series-desc">${esc(s.description)}</span>
+          <span class="series-meta">${p.n}/${p.total}강 · ${p.pct}%</span>
+          ${bar(p)}
+        </button>`;
+      }).join("")}
+    </section>`;
 }
 
-function renderProgress(){
-  const known = Object.keys(progress.known||{}).length;
-  const correct = Object.values(progress.quiz||{}).filter(x=>x.correct).length;
-  const read = Object.keys(progress.theoryRead||{}).length;
-  if(flashcards.length){
-    $("#prog-flash").textContent = `${known} / ${flashcards.length}`;
-    $("#bar-flash").style.width = (known/flashcards.length*100)+"%";
-    $("#prog-quiz").textContent = `${correct} / ${quiz.length}`;
-    $("#bar-quiz").style.width = (correct/quiz.length*100)+"%";
-    $("#prog-theory").textContent = `${read} / ${theoryDocs.length||8}`;
-    $("#bar-theory").style.width = (read/(theoryDocs.length||8)*100)+"%";
+function tabsHtml() {
+  return `<div class="tabs" role="tablist" aria-label="시리즈 선택">
+    ${DATA.series.map((s) => `<button type="button" role="tab" aria-selected="${s.id === view.series}"
+      class="tab ${s.id === view.series ? "active" : ""}" data-series="${s.id}">${esc(s.name)}</button>`).join("")}
+  </div>`;
+}
+function cardHtml(l) {
+  const isDone = done().has(l.id);
+  return `<button class="lecture-card ${isDone ? "done" : ""}" data-open="${l.id}" type="button">
+    <span class="lecture-no">${String(l.no).padStart(2, "0")}</span>
+    <span class="lecture-main">
+      <span class="lecture-title">${esc(l.title)}</span>
+      <span class="lecture-kw">${l.keywords.slice(0, 4).map(esc).join(" · ")}</span>
+    </span>
+    <span class="lecture-side">${isDone ? "완료 ✓" : `${l.pages}p`}</span>
+  </button>`;
+}
+function renderList() {
+  const s = seriesOf(view.series);
+  const list = lecturesOf(view.series);
+  const p = progressOf(list);
+  app.innerHTML = `
+    ${tabsHtml()}
+    <section class="list-head">
+      <h2>${esc(s.name)}</h2>
+      <p>${esc(s.description)} · ${p.n}/${p.total}강 완료 (${p.pct}%)</p>
+      ${bar(p)}
+    </section>
+    <section class="lecture-list">${list.map(cardHtml).join("")}</section>`;
+}
+
+function renderDetail() {
+  const l = lectureById(view.lectureId);
+  if (!l) return go({ name: "list" });
+  localStorage.setItem(LS_LAST, l.id);
+  const siblings = lecturesOf(l.series);
+  const idx = siblings.findIndex((x) => x.id === l.id);
+  const prev = siblings[idx - 1], next = siblings[idx + 1];
+  const isDone = done().has(l.id);
+  app.innerHTML = `
+    <button class="back" data-back type="button">← ${esc(seriesOf(l.series).name)} 목록</button>
+    <article class="detail">
+      <p class="eyebrow">${esc(seriesOf(l.series).name)} · ${l.no}번째 · 자료 ${l.pages}페이지</p>
+      <h2>${esc(l.title)}</h2>
+      <div class="chips">${l.keywords.map((k) => `<span class="chip">${esc(k)}</span>`).join("")}</div>
+      <p class="summary">${esc(l.summary)}</p>
+      ${l.sections.map((sec, i) => `
+        <details class="section" ${i === 0 ? "open" : ""}>
+          <summary>${esc(sec.heading)}</summary>
+          <ul>${sec.points.map((pt) => `<li>${esc(pt)}</li>`).join("")}</ul>
+        </details>`).join("")}
+      <section class="checkpoints">
+        <h3>학습 체크포인트</h3>
+        <ul>${l.checkpoints.map((c) => `<li>${esc(c)}</li>`).join("")}</ul>
+      </section>
+      <button class="done-btn ${isDone ? "on" : ""}" data-done="${l.id}" type="button">
+        ${isDone ? "완료 취소하기" : "이 강의 완료로 표시 ✓"}
+      </button>
+      <nav class="prevnext" aria-label="이전 다음 강의">
+        ${prev ? `<button type="button" data-open="${prev.id}">← 이전<br><span>${esc(prev.title)}</span></button>` : "<span></span>"}
+        ${next ? `<button type="button" data-open="${next.id}">다음 →<br><span>${esc(next.title)}</span></button>` : "<span></span>"}
+      </nav>
+    </article>`;
+}
+
+function renderSearch() {
+  const q = view.query.trim().toLowerCase();
+  const results = q ? DATA.lectures.filter((l) =>
+    `${l.title} ${l.keywords.join(" ")} ${l.summary}`.toLowerCase().includes(q)) : [];
+  app.innerHTML = `
+    <section class="search-head">
+      <h2>강의 검색</h2>
+      <input id="searchInput" type="search" placeholder="예: 포인터, 스케줄링, SQL, UML"
+        value="${esc(view.query)}" autocomplete="off" aria-label="강의 검색어">
+      <p class="sub">${q ? `${results.length}개 강의를 찾았어요.` : "강의 제목과 핵심 키워드로 찾을 수 있어요."}</p>
+    </section>
+    <section class="lecture-list">${results.map(cardHtml).join("")}</section>`;
+  const input = $("#searchInput");
+  input.focus();
+  input.setSelectionRange(input.value.length, input.value.length);
+  input.addEventListener("input", (e) => { view.query = e.target.value; renderSearch(); });
+}
+
+function render() {
+  if (!DATA) return;
+  setNav();
+  ({ home: renderHome, list: renderList, detail: renderDetail, search: renderSearch })[view.name]();
+}
+
+document.addEventListener("click", (e) => {
+  const open = e.target.closest("[data-open]");
+  if (open) return go({ name: "detail", lectureId: open.dataset.open, series: lectureById(open.dataset.open).series });
+  const ser = e.target.closest("[data-series]");
+  if (ser) return go({ name: "list", series: ser.dataset.series });
+  if (e.target.closest("[data-back]")) return go({ name: "list" });
+  const nav = e.target.closest("[data-nav]");
+  if (nav) return go({ name: nav.dataset.nav });
+  const doneBtn = e.target.closest("[data-done]");
+  if (doneBtn) {
+    const set = done();
+    set.has(doneBtn.dataset.done) ? set.delete(doneBtn.dataset.done) : set.add(doneBtn.dataset.done);
+    saveDone(set); render();
   }
-  renderScore();
-}
-$("#reset-progress").addEventListener("click",()=>{
-  if(!confirm("학습 진도를 초기화할까요?")) return;
-  progress = {known:{},unknown:{},quiz:{},theoryRead:{}};
-  saveProgress(); renderTheoryLists(); renderFlash(); renderQuiz(); renderWrong();
 });
+$("#brandBtn").addEventListener("click", () => go({ name: "home" }));
 
-function snippet(text, kw){
-  const i = text.toLowerCase().indexOf(kw.toLowerCase());
-  if(i<0) return text.slice(0,120);
-  return text.slice(Math.max(0,i-40), i+kw.length+60).replace(/\s+/g," ");
-}
-function doSearch(){
-  const kw = $("#search-input").value.trim();
-  const box = $("#search-results");
-  if(!kw){ box.innerHTML = `<p class="muted">검색어를 입력하세요.</p>`; return; }
-  const low = kw.toLowerCase();
-  const th = theoryDocs.filter(d=>(d.title+d.text).toLowerCase().includes(low));
-  const fc = flashcards.filter(c=>(c.front+c.back).toLowerCase().includes(low));
-  const qz = quiz.filter(q=>(q.question+q.answer+q.explanation).toLowerCase().includes(low));
-  let html = `<p class="muted">이론 ${th.length} · 플래시카드 ${fc.length} · 퀴즈 ${qz.length}</p>`;
-  if(th.length) html += `<div class="search-group"><h3>이론</h3>` + th.map(d=>
-    `<button class="search-item" data-open-theory="${esc(d.id)}"><strong>${esc(d.title)}</strong><span>${esc(snippet(d.text,kw))}</span></button>`).join("") + `</div>`;
-  if(fc.length) html += `<div class="search-group"><h3>플래시카드</h3>` + fc.map(c=>
-    `<button class="search-item" data-open-flash="${esc(c.id)}"><strong>${esc(c.front)}</strong><span>${esc(label(c.category))} · ${esc(c.back)}</span></button>`).join("") + `</div>`;
-  if(qz.length) html += `<div class="search-group"><h3>퀴즈</h3>` + qz.map(q=>
-    `<button class="search-item" data-open-quiz="${esc(q.id)}"><strong>${esc(q.question)}</strong><span>${esc(label(q.category))} · 정답: ${esc(q.answer)}</span></button>`).join("") + `</div>`;
-  if(!th.length && !fc.length && !qz.length) html += `<p>결과가 없습니다.</p>`;
-  box.innerHTML = html;
-  $$("[data-open-theory]").forEach(b=>b.addEventListener("click",()=>openTheory(b.dataset.openTheory)));
-  $$("[data-open-flash]").forEach(b=>b.addEventListener("click",()=>{
-    $("#flash-filter").value=""; flashList=[...flashcards];
-    flashIdx = flashList.findIndex(c=>c.id===b.dataset.openFlash); flashFlipped=false;
-    showView("flash"); renderFlash();
-  }));
-  $$("[data-open-quiz]").forEach(b=>b.addEventListener("click",()=>{
-    $("#quiz-filter").value=""; quizList=[...quiz];
-    quizIdx = quizList.findIndex(q=>q.id===b.dataset.openQuiz);
-    showView("quiz"); renderQuiz();
-  }));
-}
-$("#search-btn").addEventListener("click",doSearch);
-$("#search-input").addEventListener("keydown",e=>{ if(e.key==="Enter") doSearch(); });
-
-init().catch(err=>{
-  document.querySelector("main").innerHTML = `<article class="card"><h2>데이터를 불러오지 못했습니다</h2><p class="muted">${esc(err.message)}</p><p>로컬 파일로 직접 열면 브라우저 보안 정책 때문에 데이터 로딩이 막힐 수 있습니다. 정적 서버나 배포 주소에서 열어 주세요.</p></article>`;
-});
+fetch("data/lectures.json")
+  .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  .then((d) => { DATA = d; render(); })
+  .catch(() => { app.innerHTML = '<p class="loading">강의 데이터를 불러오지 못했어요. 새로고침해 주세요.</p>'; });

@@ -3,45 +3,36 @@
 정보처리기사 **실기 한정** 개인 학습 사이트입니다.
 
 취업뽀개기 카페 주소 `breakjob`처럼 뜻을 영어로 옮긴 이름으로,
-`break` + 정보처리기사 공식 영문 약자 `EIP`(Engineer Information Processing)를 붙였습니다.
+정처기 뽀개기 = **BREAK** + **EIP**(Engineer Information Processing)입니다.
 
-## 구성
+## 구성 — 강의 자료(PPT) 기반 정리
 
-- 홈: 분야 목록, 학습 진도(localStorage)
-- 이론: 자체 요약 Markdown 8개
-- 플래시카드: 69개, 분야 필터, 아는 것/모르는 것 체크
-- 퀴즈: 자체 제작 37문항, 정답·해설 확인, 점수와 오답 목록
-- 검색: 이론/플래시카드/퀴즈 통합 검색
+제공된 강의 자료 PDF 41개를 시리즈·강의별로 정리했습니다.
+원본 슬라이드 파일은 올리지 않고, 강의 목차·핵심 키워드·요약·학습 체크포인트 형태로 정리한 데이터(`data/lectures.json`)만 사용합니다.
 
-빌드 단계가 없는 정적 사이트입니다. Vercel이나 GitHub Pages에 그대로 올릴 수 있습니다.
+| 시리즈 | 구성 |
+|---|---|
+| 키워드 핵심이론 | 홍순구 실기 키워드 핵심이론 1~10강 |
+| 프로그래밍+데이터 | 홍순구 프로그래밍+데이터 속성 특강 1~15강 (C·Java·Python·SQL) |
+| Python 입문특강 | 실기대비 프로그래밍언어 입문특강 1개 |
+| 기출 풀이+해설 | 홍순구 실기 기출문제 풀이+해설 1~5회 |
+| 실전 모의고사 | 홍순구 실기 실전 모의고사 1~5회 (회차마다 문제지+해설 묶음) |
 
-## 데이터 원칙
+강의 항목은 총 36개이며, 모의고사는 문제지와 해설을 회차로 묶어 PDF 41개 전체를 반영합니다.
 
-- 원본 강의 PDF와 해설 원문은 포함하지 않습니다.
-- 개념 설명은 자체 문장으로 요약했고, 퀴즈는 자체 제작 문항입니다.
-- 데이터 파일은 `data/` 아래에 있습니다.
-  - `data/theory/*.md` — 이론 요약 8개
-  - `data/flashcards.json` — 플래시카드
-  - `data/quiz.json` — 퀴즈
-  - `data/taxonomy.json` — 분야/메뉴 분류
+## 기능
 
-## 추후 데이터 보강 방법
+- 시리즈 탭으로 강의 목록 전환, 강의 카드 → 상세 보기
+- 상세: 핵심 키워드, 요약, 접기/펼치기 섹션, 학습 체크포인트, 이전/다음 강의
+- 완료 체크와 시리즈별·전체 진도율, 이어서 보기 (브라우저 localStorage 저장)
+- 강의 제목·키워드 통합 검색
+- 모바일 우선 UI, 하단 고정 내비게이션
 
-1. 이론을 늘리려면 `data/theory/`에 Markdown 파일을 추가하고
-   `data/taxonomy.json`의 `supplements`에 항목을 추가합니다.
-2. 플래시카드는 `data/flashcards.json`에
-   `{id, category, front, back}` 형식으로 추가합니다.
-3. 퀴즈는 `data/quiz.json`에
-   `{id, category, question, answer, explanation}` 형식으로 추가합니다.
-4. 새 분야를 만들면 `data/taxonomy.json`의 `categories`에도 추가합니다.
+## 데이터 갱신 방법
 
-개수는 사이트가 데이터 파일에서 자동으로 세므로, HTML을 고칠 필요가 없습니다.
+`data/lectures.json`의 `series`와 `lectures` 배열을 수정하면 됩니다.
+강의마다 `title`, `pages`, `keywords`, `summary`, `sections`(제목+포인트), `checkpoints`를 채우세요.
 
-## 로컬 실행
+## 배포
 
-```bash
-python3 -m http.server 8000
-# http://localhost:8000 접속
-```
-
-파일을 직접 열면(`file://`) 브라우저 보안 정책 때문에 JSON/Markdown 로딩이 막힐 수 있습니다.
+정적 사이트라 빌드 과정이 없습니다. Vercel에 레포를 연결하면 그대로 배포됩니다.

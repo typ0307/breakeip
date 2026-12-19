@@ -1,0 +1,1298 @@
+{
+ "series": [
+  {
+   "id": "theory",
+   "name": "키워드 핵심이론",
+   "description": "홍순구 실기 키워드 핵심이론 1~10강",
+   "count": 10
+  },
+  {
+   "id": "programming",
+   "name": "프로그래밍+데이터",
+   "description": "홍순구 프로그래밍+데이터 속성 특강 1~15강 (C·Java·Python·SQL)",
+   "count": 15
+  },
+  {
+   "id": "python-intro",
+   "name": "Python 입문특강",
+   "description": "실기대비 프로그래밍언어 입문특강 (Python)",
+   "count": 1
+  },
+  {
+   "id": "gichul",
+   "name": "기출 풀이+해설",
+   "description": "홍순구 실기 기출문제 풀이+해설 1~5회",
+   "count": 5
+  },
+  {
+   "id": "mock",
+   "name": "실전 모의고사",
+   "description": "홍순구 실기 실전 모의고사 1~5회 (문제지+해설)",
+   "count": 5
+  }
+ ],
+ "lectures": [
+  {
+   "id": "theory-1",
+   "series": "theory",
+   "no": 1,
+   "title": "프로젝트의 시작 — 요구사항 분석과 개발 방법론",
+   "pages": 20,
+   "keywords": [
+    "기능/비기능 요구사항",
+    "인터뷰",
+    "브레인스토밍",
+    "프로토타이핑",
+    "유스케이스",
+    "개발 방법론"
+   ],
+   "summary": "요구사항을 기능·비기능으로 구분하고, 도출 기법과 요구사항 개발 프로세스, 개발 방법론의 큰 그림을 잡는 강의.",
+   "sections": [
+    {
+     "heading": "요구사항의 두 얼굴",
+     "points": [
+      "기능 요구사항: 시스템이 무엇을 하는가",
+      "비기능 요구사항: 성능·보안·사용성 등 어떻게 수행하는가"
+     ]
+    },
+    {
+     "heading": "요구사항 도출 기법",
+     "points": [
+      "인터뷰: 1:1 대화로 수집",
+      "브레인스토밍: 비판 없이 아이디어 공유",
+      "프로토타이핑: 견본품을 보여주고 피드백",
+      "유스케이스: 액터 관점의 기능·상호작용 시나리오"
+     ]
+    },
+    {
+     "heading": "개발 방법론",
+     "points": [
+      "폭포수·프로토타입·나선형·애자일 등 방법론별 특징 구분"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "기능/비기능 요구사항을 예문으로 구분할 수 있다",
+    "도출 기법 4가지의 특징을 말할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-2",
+   "series": "theory",
+   "no": 2,
+   "title": "완벽한 소프트웨어를 위한 청사진 — 설계",
+   "pages": 29,
+   "keywords": [
+    "MVC",
+    "결합도",
+    "응집도",
+    "UML",
+    "GoF 패턴",
+    "UI/UX"
+   ],
+   "summary": "아키텍처 패턴, 결합도·응집도, UML 다이어그램, 디자인 패턴까지 설계 파트 핵심 용어를 정리하는 강의.",
+   "sections": [
+    {
+     "heading": "아키텍처 패턴",
+     "points": [
+      "MVC: Model·View·Controller 역할 분리",
+      "UI와 비즈니스 로직을 나눠 유지보수성 확보"
+     ]
+    },
+    {
+     "heading": "결합도와 응집도",
+     "points": [
+      "결합도는 낮을수록, 응집도는 높을수록 좋음",
+      "결합도 순서 암기: 내공외제스자",
+      "응집도 순서 암기: 우논시절통순기"
+     ]
+    },
+    {
+     "heading": "UML",
+     "points": [
+      "구조적(정적) vs 행위적(동적) 다이어그램 구분",
+      "클래스·객체·컴포넌트·배치 / 시퀀스·유스케이스·활동·상태"
+     ]
+    },
+    {
+     "heading": "디자인 패턴·UI",
+     "points": [
+      "GoF 패턴 분류와 대표 패턴",
+      "UI/UX 설계 원칙"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "결합도·응집도 순서를 외웠다",
+    "UML 다이어그램을 정적/동적으로 나눌 수 있다"
+   ]
+  },
+  {
+   "id": "theory-3",
+   "series": "theory",
+   "no": 3,
+   "title": "견고한 시스템 구축하기 — 인터페이스와 보안",
+   "pages": 25,
+   "keywords": [
+    "인터페이스",
+    "JSON/XML",
+    "REST",
+    "SOAP",
+    "DB Link",
+    "SSL/TLS",
+    "암호화",
+    "공격 유형"
+   ],
+   "summary": "시스템 간 인터페이스 구현 방식과 데이터 형식, 인터페이스 보안·암호화, 주요 공격 유형을 다루는 강의.",
+   "sections": [
+    {
+     "heading": "인터페이스 구현",
+     "points": [
+      "REST: URI로 자원, HTTP 메소드로 행위 표현",
+      "SOAP: XML 기반의 엄격한 프로토콜",
+      "DB Link: DB 간 직접 연결"
+     ]
+    },
+    {
+     "heading": "데이터 형식",
+     "points": [
+      "JSON: key-value, 가볍고 읽기 쉬움",
+      "XML: 태그 기반 계층 구조"
+     ]
+    },
+    {
+     "heading": "보안",
+     "points": [
+      "인증과 암호화의 역할 구분",
+      "SSL/TLS: HTTPS의 핵심 보안 프로토콜",
+      "시큐어 코딩과 주요 공격 유형"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "REST와 SOAP를 비교할 수 있다",
+    "JSON과 XML의 차이를 말할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-4",
+   "series": "theory",
+   "no": 4,
+   "title": "애플리케이션 테스트",
+   "pages": 26,
+   "keywords": [
+    "테스트 원칙",
+    "V-모델",
+    "화이트/블랙박스",
+    "테스트 레벨",
+    "스텁/드라이버",
+    "결함 관리"
+   ],
+   "summary": "테스트 7원칙부터 V-모델, 테스트 기법과 레벨, 결함 관리까지 테스트 파트 전반을 정리하는 강의.",
+   "sections": [
+    {
+     "heading": "테스트 원칙",
+     "points": [
+      "완벽한 테스트는 불가능, 결함 존재를 밝히는 활동",
+      "결함 집중(파레토), 살충제 패러독스",
+      "조기 테스트로 수정 비용 절감"
+     ]
+    },
+    {
+     "heading": "V-모델",
+     "points": [
+      "요구사항↔인수, 시스템 설계↔시스템, 통합 설계↔통합, 상세 설계↔단위 테스트"
+     ]
+    },
+    {
+     "heading": "테스트 기법·레벨",
+     "points": [
+      "화이트박스 vs 블랙박스 기법 구분",
+      "단위·통합·시스템·인수 테스트",
+      "스텁과 드라이버의 역할"
+     ]
+    },
+    {
+     "heading": "결함 관리",
+     "points": [
+      "결함 심각도·우선순위와 관리 프로세스"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "V-모델 짝짓기를 외웠다",
+    "스텁과 드라이버를 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-5",
+   "series": "theory",
+   "no": 5,
+   "title": "운영체제와 네트워크",
+   "pages": 25,
+   "keywords": [
+    "프로세스/스레드",
+    "상태 전이",
+    "페이징/세그먼테이션",
+    "교착상태",
+    "OSI 7계층",
+    "TCP/UDP",
+    "ARP/DNS/DHCP",
+    "NAT/VPN"
+   ],
+   "summary": "프로세스와 메모리, 교착상태 등 OS 기초와 OSI·프로토콜 등 네트워크 기초를 한 번에 정리하는 강의.",
+   "sections": [
+    {
+     "heading": "프로세스와 스레드",
+     "points": [
+      "프로세스: 자원 할당 단위, 스레드: 실행 흐름 단위",
+      "상태 전이: 준비(CPU 대기) vs 대기(I/O 대기)"
+     ]
+    },
+    {
+     "heading": "메모리 관리",
+     "points": [
+      "페이징(고정 크기) vs 세그먼테이션(가변 크기)",
+      "가상 메모리와 스레싱"
+     ]
+    },
+    {
+     "heading": "교착상태",
+     "points": [
+      "자원을 점유한 채 서로 기다리는 상태와 발생 조건"
+     ]
+    },
+    {
+     "heading": "네트워크",
+     "points": [
+      "OSI 7계층과 TCP/UDP 구분",
+      "ARP·DNS·DHCP·NAT·VPN·라우팅 역할"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "준비와 대기 상태를 구분할 수 있다",
+    "OSI 7계층 순서와 대표 프로토콜을 말할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-6",
+   "series": "theory",
+   "no": 6,
+   "title": "신기술 용어",
+   "pages": 37,
+   "keywords": [
+    "데이터 레이크",
+    "NoSQL",
+    "LLM",
+    "생성형 AI",
+    "RAG",
+    "RPA",
+    "클라우드",
+    "블록체인",
+    "XR"
+   ],
+   "summary": "데이터·AI·클라우드·블록체인·XR·보안 트렌드 등 신기술 용어를 분야별로 빠르게 훑는 강의.",
+   "sections": [
+    {
+     "heading": "데이터 기술",
+     "points": [
+      "데이터 레이크: 원시 형태 그대로 저장",
+      "NoSQL: 비관계형 유연한 모델"
+     ]
+    },
+    {
+     "heading": "AI 기술",
+     "points": [
+      "강화학습, LLM, 생성형 AI, RAG",
+      "RPA와 머신러닝 라이브러리"
+     ]
+    },
+    {
+     "heading": "인프라·연결 기술",
+     "points": [
+      "클라우드 컴퓨팅과 서비스 모델",
+      "블록체인과 스마트 계약",
+      "5G·XR 등 최신 용어"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "LLM·생성형 AI·RAG를 구분할 수 있다",
+    "분야별 대표 용어를 한 줄로 설명할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-7",
+   "series": "theory",
+   "no": 7,
+   "title": "운영체제 스케줄링 완전 정복",
+   "pages": 29,
+   "keywords": [
+    "FCFS",
+    "SJF",
+    "HRN",
+    "SRT",
+    "라운드 로빈",
+    "우선순위",
+    "대기 시간"
+   ],
+   "summary": "스케줄링 알고리즘별 평균 대기 시간 계산을 간트 차트로 반복 연습하는 계산 특강.",
+   "sections": [
+    {
+     "heading": "계산 기본",
+     "points": [
+      "대기 시간 = (종료-도착) - 실행 시간",
+      "간트 차트부터 그리는 습관"
+     ]
+    },
+    {
+     "heading": "비선점형",
+     "points": [
+      "FCFS: 도착 순서대로",
+      "SJF: 실행 시간 짧은 순, 기아 현상 주의",
+      "HRN: 응답률로 기아 보완"
+     ]
+    },
+    {
+     "heading": "선점형",
+     "points": [
+      "SRT: 남은 시간 짧은 순으로 교체",
+      "라운드 로빈: 시간 할당량 단위 순환",
+      "우선순위 스케줄링"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "FCFS·SJF·HRN 평균 대기 시간을 계산할 수 있다",
+    "선점형과 비선점형을 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-8",
+   "series": "theory",
+   "no": 8,
+   "title": "메모리 관리 기법 완전 정복",
+   "pages": 35,
+   "keywords": [
+    "페이지 부재",
+    "FIFO",
+    "LRU",
+    "LFU",
+    "디스크 스케줄링",
+    "SSTF",
+    "SCAN",
+    "C-SCAN"
+   ],
+   "summary": "페이지 교체 알고리즘의 페이지 부재 횟수와 디스크 스케줄링 이동 거리를 계산하는 특강.",
+   "sections": [
+    {
+     "heading": "페이지 교체",
+     "points": [
+      "페이지 부재: 요청 페이지가 메모리에 없는 상황",
+      "FIFO: 가장 먼저 들어온 페이지 교체",
+      "LRU: 가장 오래 안 쓴 페이지 교체",
+      "LFU: 참조 횟수 가장 적은 페이지 교체(동률이면 FIFO)"
+     ]
+    },
+    {
+     "heading": "디스크 스케줄링",
+     "points": [
+      "FCFS·SSTF·SCAN·C-SCAN의 헤드 이동 순서와 총 이동 거리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "FIFO·LRU·LFU 부재 횟수를 표로 추적할 수 있다",
+    "SCAN과 C-SCAN 이동 방향을 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-9",
+   "series": "theory",
+   "no": 9,
+   "title": "네트워크 주소 계산 완전 정복",
+   "pages": 41,
+   "keywords": [
+    "서브넷 마스크",
+    "AND 연산",
+    "매직 넘버",
+    "네트워크 주소",
+    "브로드캐스트",
+    "CIDR",
+    "슈퍼네팅"
+   ],
+   "summary": "서브넷팅 계산을 AND 연산과 매직 넘버 풀이법으로 익히고 CIDR·슈퍼네팅까지 다루는 특강.",
+   "sections": [
+    {
+     "heading": "기본 규칙",
+     "points": [
+      "서브넷 마스크 1은 네트워크 영역, 0은 호스트 영역",
+      "네트워크 주소 = IP AND 서브넷 마스크"
+     ]
+    },
+    {
+     "heading": "매직 넘버 풀이",
+     "points": [
+      "255도 0도 아닌 옥텟 찾기",
+      "블록 크기 단위로 구간 나누기",
+      "IP가 속한 구간의 시작이 네트워크 주소"
+     ]
+    },
+    {
+     "heading": "응용",
+     "points": [
+      "브로드캐스트 주소와 할당 가능 IP 범위",
+      "CIDR 표기와 슈퍼네팅"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "네트워크·브로드캐스트 주소를 구할 수 있다",
+    "할당 가능 호스트 수를 계산할 수 있다"
+   ]
+  },
+  {
+   "id": "theory-10",
+   "series": "theory",
+   "no": 10,
+   "title": "테스트 커버리지 완전 정복",
+   "pages": 25,
+   "keywords": [
+    "구문 커버리지",
+    "결정 커버리지",
+    "조건 커버리지",
+    "제어 흐름도",
+    "테스트 경로"
+   ],
+   "summary": "구문·결정·조건 커버리지를 만족하는 테스트 경로를 제어 흐름도에서 찾는 계산 특강.",
+   "sections": [
+    {
+     "heading": "구문 커버리지",
+     "points": [
+      "모든 실행문을 한 번 이상 실행"
+     ]
+    },
+    {
+     "heading": "결정 커버리지",
+     "points": [
+      "모든 분기점의 참/거짓 화살표를 각각 한 번 이상 실행",
+      "미션 리스트를 만들어 경로 조합"
+     ]
+    },
+    {
+     "heading": "조건 커버리지",
+     "points": [
+      "개별 조건식의 참/거짓을 각각 확인",
+      "결정 커버리지와의 차이 구분"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "흐름도에서 커버리지별 경로를 찾을 수 있다",
+    "세 커버리지의 강도 순서를 말할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-1",
+   "series": "programming",
+   "no": 1,
+   "title": "C 1강 — 포인터 기초와 활용",
+   "pages": 27,
+   "keywords": [
+    "포인터",
+    "주소 연산자 &",
+    "역참조 *",
+    "포인터 크기"
+   ],
+   "summary": "메모리 주소를 저장하는 포인터의 선언·사용과 시험 함정을 다루는 C 첫 강의.",
+   "sections": [
+    {
+     "heading": "포인터 기본",
+     "points": [
+      "&는 주소, *는 그 주소의 값",
+      "선언 시 *는 변수마다 붙여야 함",
+      "포인터 크기는 자료형과 무관하게 시스템 비트 수 결정"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "&와 *의 역할을 코드로 설명할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-2",
+   "series": "programming",
+   "no": 2,
+   "title": "C 2강 — 문자열 처리와 배열 응용",
+   "pages": 23,
+   "keywords": [
+    "char 배열",
+    "널 문자 \\0",
+    "scanf/gets/fgets",
+    "strcpy"
+   ],
+   "summary": "널 문자로 끝나는 char 배열로서의 문자열과 입력 함수 차이를 다루는 강의.",
+   "sections": [
+    {
+     "heading": "문자열의 본질",
+     "points": [
+      "문자열 = \\0으로 끝나는 char 배열",
+      "\\0이 없으면 출력이 멈추지 않음"
+     ]
+    },
+    {
+     "heading": "입력과 초기화",
+     "points": [
+      "scanf·gets·fgets의 공백 처리 차이",
+      "리터럴 초기화와 strcpy 초기화"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "문자 배열과 문자열의 차이를 말할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-3",
+   "series": "programming",
+   "no": 3,
+   "title": "C 3강 — 2차원 배열과 중첩 루프 응용",
+   "pages": 23,
+   "keywords": [
+    "2차원 배열",
+    "행/열",
+    "중첩 for",
+    "행렬 순회"
+   ],
+   "summary": "행렬 형태의 2차원 배열 선언·초기화와 중첩 루프 순회 패턴을 연습하는 강의.",
+   "sections": [
+    {
+     "heading": "선언과 초기화",
+     "points": [
+      "완전 초기화·부분 초기화(나머지 0)·전부 0 초기화"
+     ]
+    },
+    {
+     "heading": "순회 패턴",
+     "points": [
+      "행 우선/열 우선 순회와 i·j 역할 구분",
+      "전치·합계 등 응용 추적"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "중첩 루프에서 행/열 인덱스를 헷갈리지 않는다"
+   ]
+  },
+  {
+   "id": "programming-4",
+   "series": "programming",
+   "no": 4,
+   "title": "C 4강 — 구조체",
+   "pages": 26,
+   "keywords": [
+    "struct",
+    "멤버 접근 .",
+    "구조체 포인터 ->",
+    "typedef"
+   ],
+   "summary": "서로 다른 타입을 하나로 묶는 구조체의 정의·사용과 포인터 접근을 다루는 강의.",
+   "sections": [
+    {
+     "heading": "구조체 기본",
+     "points": [
+      "정의 → 변수 선언 → 멤버 할당 순서",
+      "멤버 접근은 점(.) 연산자"
+     ]
+    },
+    {
+     "heading": "응용",
+     "points": [
+      "구조체 배열과 구조체 포인터(->)",
+      "함수 매개변수로 구조체 전달"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "구조체 멤버 값을 코드로 추적할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-5",
+   "series": "programming",
+   "no": 5,
+   "title": "C 5강 — 함수와 매개변수",
+   "pages": 25,
+   "keywords": [
+    "Call by Value",
+    "Call by Reference",
+    "매개변수",
+    "반환값"
+   ],
+   "summary": "값 전달과 주소 전달의 차이로 원본 변경 여부를 판단하는 핵심 강의.",
+   "sections": [
+    {
+     "heading": "전달 방식",
+     "points": [
+      "값 전달: 복사본이라 원본 불변",
+      "주소 전달: 포인터로 원본 직접 수정"
+     ]
+    },
+    {
+     "heading": "추적 요령",
+     "points": [
+      "함수 호출 전후 변수 값을 표로 기록"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "호출 후 원본 값이 바뀌는지 판단할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-6",
+   "series": "programming",
+   "no": 6,
+   "title": "Java 6강 — 기본 문법과 제어 흐름",
+   "pages": 19,
+   "keywords": [
+    "정수 나눗셈",
+    "& vs &&",
+    "증감 연산자",
+    "switch",
+    "배열"
+   ],
+   "summary": "연산자·조건문·반복문·배열에서 자주 나오는 Java 함정을 모은 강의.",
+   "sections": [
+    {
+     "heading": "연산자 함정",
+     "points": [
+      "정수/정수는 소수점 버림",
+      "&&는 단락 평가, &는 양쪽 모두 실행",
+      "전위/후위 증감의 사용 시점 차이"
+     ]
+    },
+    {
+     "heading": "제어 흐름·배열",
+     "points": [
+      "switch break 누락 주의",
+      "배열 인덱스 범위와 2차원 배열"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "&와 && 실행 결과 차이를 계산할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-7",
+   "series": "programming",
+   "no": 7,
+   "title": "Java 7강 — 클래스와 객체",
+   "pages": 19,
+   "keywords": [
+    "클래스/객체",
+    "필드/메서드",
+    "생성자",
+    "this",
+    "오버로딩"
+   ],
+   "summary": "클래스와 객체, 생성자와 this, 메서드 호출 시 값 전달을 다루는 OOP 입문 강의.",
+   "sections": [
+    {
+     "heading": "클래스와 객체",
+     "points": [
+      "클래스는 설계도, 객체는 new로 만든 실체",
+      "필드는 데이터, 메서드는 동작"
+     ]
+    },
+    {
+     "heading": "생성자와 this",
+     "points": [
+      "생성자 오버로딩",
+      "this는 자기 자신 참조"
+     ]
+    },
+    {
+     "heading": "값 전달",
+     "points": [
+      "기본형은 값, 객체는 참조가 복사되는 함정"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "객체 생성 후 필드 값을 추적할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-8",
+   "series": "programming",
+   "no": 8,
+   "title": "Java 8강 — 상속, 다형성, 추상화",
+   "pages": 21,
+   "keywords": [
+    "extends",
+    "오버라이딩",
+    "super",
+    "접근 제어자",
+    "추상 클래스"
+   ],
+   "summary": "상속과 오버라이딩, 다형성, 추상화를 코드 흐름 중심으로 다루는 강의.",
+   "sections": [
+    {
+     "heading": "상속",
+     "points": [
+      "extends로 부모 멤버 상속, private은 접근 불가",
+      "super.멤버와 super() 생성자 호출 구분"
+     ]
+    },
+    {
+     "heading": "다형성·추상화",
+     "points": [
+      "부모 타입 변수에 자식 객체 대입 시 실행 메서드 판단",
+      "추상 클래스와 인터페이스"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "오버라이딩된 메서드가 어느 쪽으로 실행되는지 판단할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-9",
+   "series": "programming",
+   "no": 9,
+   "title": "Java 9강 — 문자열 비교, 리스트, 예외처리",
+   "pages": 21,
+   "keywords": [
+    "String 불변성",
+    "equals vs ==",
+    "ArrayList",
+    "try-catch"
+   ],
+   "summary": "String 비교 함정과 ArrayList 사용법, 예외처리 기본을 다루는 강의.",
+   "sections": [
+    {
+     "heading": "String",
+     "points": [
+      "불변 객체: 연산하면 새 객체 생성",
+      "==는 주소 비교, equals는 내용 비교"
+     ]
+    },
+    {
+     "heading": "ArrayList·예외",
+     "points": [
+      "크기가 변하는 리스트의 주요 메서드",
+      "try-catch-finally 실행 순서"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "==와 equals 결과를 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-10",
+   "series": "programming",
+   "no": 10,
+   "title": "Python 10강 — 문자열 & 리스트",
+   "pages": 21,
+   "keywords": [
+    "들여쓰기",
+    "input()",
+    "슬라이싱",
+    "문자열 메서드",
+    "리스트"
+   ],
+   "summary": "Python 기본 문법과 문자열 슬라이싱, 리스트 조작을 다루는 강의.",
+   "sections": [
+    {
+     "heading": "기본 문법",
+     "points": [
+      "콜론 뒤 들여쓰기가 문법",
+      "input()은 항상 문자열 반환, 형 변환 필요",
+      "print의 end·sep 옵션"
+     ]
+    },
+    {
+     "heading": "슬라이싱",
+     "points": [
+      "[start:end:step], end는 포함 안 됨",
+      "음수 인덱스와 역순 슬라이싱"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "슬라이싱 결과를 정확히 예측할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-11",
+   "series": "programming",
+   "no": 11,
+   "title": "Python 11강 — 자료구조",
+   "pages": 27,
+   "keywords": [
+    "튜플",
+    "딕셔너리",
+    "셋",
+    "패킹/언패킹"
+   ],
+   "summary": "튜플·딕셔너리·셋의 특징과 집합 연산을 정리하는 강의.",
+   "sections": [
+    {
+     "heading": "튜플",
+     "points": [
+      "불변, 패킹/언패킹, 요소 1개는 콤마 필수"
+     ]
+    },
+    {
+     "heading": "딕셔너리와 셋",
+     "points": [
+      "키-값 구조와 주요 메서드",
+      "셋의 합집합·교집합·차집합 연산"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "자료구조별 수정 가능 여부를 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-12",
+   "series": "programming",
+   "no": 12,
+   "title": "Python 12강 — 함수형 프로그래밍",
+   "pages": 23,
+   "keywords": [
+    "def",
+    "기본값 매개변수",
+    "*args/**kwargs",
+    "lambda",
+    "map/filter"
+   ],
+   "summary": "함수 정의와 매개변수 종류, 람다와 map·filter를 다루는 강의.",
+   "sections": [
+    {
+     "heading": "함수",
+     "points": [
+      "기본값 매개변수와 키워드 인자",
+      "*args는 튜플, **kwargs는 딕셔너리로 수집"
+     ]
+    },
+    {
+     "heading": "함수형 도구",
+     "points": [
+      "lambda 한 줄 익명 함수",
+      "map은 변환, filter는 조건 통과만 수집, 결과는 list()로 확인"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "map/filter 결과를 리스트로 예측할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-13",
+   "series": "programming",
+   "no": 13,
+   "title": "SQL 13강 — SQL 기본기",
+   "pages": 30,
+   "keywords": [
+    "SELECT",
+    "FROM",
+    "WHERE",
+    "AND/OR",
+    "LIKE",
+    "NULL"
+   ],
+   "summary": "SELECT-FROM-WHERE 기본 틀과 조건 연산자를 예제로 익히는 강의.",
+   "sections": [
+    {
+     "heading": "조회 기본",
+     "points": [
+      "SELECT 컬럼, FROM 테이블, WHERE 조건",
+      "AND는 모두 참, OR는 하나라도 참"
+     ]
+    },
+    {
+     "heading": "조건 응용",
+     "points": [
+      "비교·범위·패턴(LIKE)·NULL 조건 처리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "조건에 맞는 행만 골라내는 쿼리를 읽을 수 있다"
+   ]
+  },
+  {
+   "id": "programming-14",
+   "series": "programming",
+   "no": 14,
+   "title": "SQL 14강 — 고급 조회: 집계와 조인",
+   "pages": 29,
+   "keywords": [
+    "ORDER BY",
+    "집계 함수",
+    "GROUP BY",
+    "HAVING",
+    "JOIN"
+   ],
+   "summary": "정렬, 집계 함수, 그룹화와 조인까지 조회 심화를 다루는 강의.",
+   "sections": [
+    {
+     "heading": "정렬과 집계",
+     "points": [
+      "ORDER BY ASC(기본)/DESC, 실행 순서 FROM→WHERE→SELECT→ORDER BY",
+      "COUNT·SUM·AVG·MAX·MIN"
+     ]
+    },
+    {
+     "heading": "그룹과 조인",
+     "points": [
+      "GROUP BY와 HAVING 조건 구분",
+      "내부/외부 조인의 결과 행 판단"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "GROUP BY 결과 행 수를 예측할 수 있다"
+   ]
+  },
+  {
+   "id": "programming-15",
+   "series": "programming",
+   "no": 15,
+   "title": "SQL 15강 — DDL & DCL",
+   "pages": 22,
+   "keywords": [
+    "CREATE",
+    "ALTER",
+    "DROP",
+    "제약조건",
+    "GRANT/REVOKE"
+   ],
+   "summary": "테이블 생성·변경·삭제와 제약조건, 권한 부여·회수를 다루는 강의.",
+   "sections": [
+    {
+     "heading": "DDL",
+     "points": [
+      "CREATE·ALTER(ADD/DROP/MODIFY)·DROP",
+      "PRIMARY KEY·NOT NULL·UNIQUE·CHECK·FOREIGN KEY·DEFAULT"
+     ]
+    },
+    {
+     "heading": "DCL",
+     "points": [
+      "GRANT로 권한 부여, REVOKE로 회수"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "제약조건 6가지를 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "python-intro-1",
+   "series": "python-intro",
+   "no": 1,
+   "title": "Python 입문특강",
+   "pages": 96,
+   "keywords": [
+    "변수",
+    "문자열 인덱싱/슬라이싱",
+    "연산자",
+    "조건문/반복문",
+    "리스트·튜플·딕셔너리·셋",
+    "실전 문제"
+   ],
+   "summary": "변수와 문자열부터 자료구조, 함수 활용, 실행 결과 실전 문제까지 Python 기초를 한 번에 훑는 입문 특강.",
+   "sections": [
+    {
+     "heading": "기초 문법",
+     "points": [
+      "변수와 자료형, 문자열 인덱싱·슬라이싱",
+      "연산자와 조건문·반복문"
+     ]
+    },
+    {
+     "heading": "자료구조·함수",
+     "points": [
+      "리스트·튜플·딕셔너리·셋 사용법",
+      "함수 정의와 활용"
+     ]
+    },
+    {
+     "heading": "실전 문제",
+     "points": [
+      "실행 결과 예측 문제 풀이 연습"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "기본 문법으로 짧은 코드 결과를 예측할 수 있다"
+   ]
+  },
+  {
+   "id": "gichul-1",
+   "series": "gichul",
+   "no": 1,
+   "title": "기출 1회 — 복원문제 해설",
+   "pages": 45,
+   "keywords": [
+    "기출 복원",
+    "20문항 해설"
+   ],
+   "summary": "실기 기출복원문제 1회 20문항을 문제별로 해설하는 강의. 해설 슬라이드는 이미지 중심이라 문제 번호 단위로 정리했다.",
+   "sections": [
+    {
+     "heading": "학습 방식",
+     "points": [
+      "먼저 스스로 풀고 해설과 비교",
+      "틀린 문제는 분야 태그를 붙여 오답 정리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "1회 문제를 시간 재고 풀어봤다",
+    "틀린 문제의 분야를 기록했다"
+   ]
+  },
+  {
+   "id": "gichul-2",
+   "series": "gichul",
+   "no": 2,
+   "title": "기출 2회 — 복원문제 해설 (2022년 2회)",
+   "pages": 43,
+   "keywords": [
+    "데이터베이스",
+    "보안",
+    "네트워크",
+    "SQL COUNT",
+    "서브쿼리 ALL",
+    "관계대수 프로젝트",
+    "ISP"
+   ],
+   "summary": "2022년 2회 기출복원 해설. 데이터베이스·보안·네트워크를 비롯해 SQL COUNT와 서브쿼리 ALL, 관계대수 프로젝트 연산, 인터페이스 분리 원칙 등이 다뤄진다.",
+   "sections": [
+    {
+     "heading": "주요 주제",
+     "points": [
+      "관계대수 프로젝트 연산과 중복 제거",
+      "SOLID 중 인터페이스 분리 원칙(ISP)",
+      "SQL 집계와 서브쿼리 연산자"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "프로젝트 연산 결과를 쓸 수 있다",
+    "ISP를 한 줄로 설명할 수 있다"
+   ]
+  },
+  {
+   "id": "gichul-3",
+   "series": "gichul",
+   "no": 3,
+   "title": "기출 3회 — 복원문제 해설",
+   "pages": 45,
+   "keywords": [
+    "기출 복원",
+    "ISMS",
+    "정보보호 관리체계"
+   ],
+   "summary": "실기 기출복원문제 3회 해설. 정보보호 관리체계 인증 ISMS 등 보안 용어 문제가 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "주요 주제",
+     "points": [
+      "ISMS와 ISMS-P 구분",
+      "문제별 해설로 약점 분야 확인"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "ISMS의 정의를 말할 수 있다"
+   ]
+  },
+  {
+   "id": "gichul-4",
+   "series": "gichul",
+   "no": 4,
+   "title": "기출 4회 — 복원문제 해설",
+   "pages": 45,
+   "keywords": [
+    "제어 결합도",
+    "UML 관계",
+    "집약/일반화"
+   ],
+   "summary": "실기 기출복원문제 4회 해설. 제어 결합도와 UML 집약·일반화 관계 등 설계 문제가 다뤄진다.",
+   "sections": [
+    {
+     "heading": "주요 주제",
+     "points": [
+      "플래그 인자로 로직을 제어하면 제어 결합도",
+      "집약(빈 마름모)과 일반화(상속) 관계 구분"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "결합도 종류를 사례로 구분할 수 있다",
+    "UML 관계 기호를 구분할 수 있다"
+   ]
+  },
+  {
+   "id": "gichul-5",
+   "series": "gichul",
+   "no": 5,
+   "title": "기출 5회 — 복원문제 해설",
+   "pages": 43,
+   "keywords": [
+    "기출 복원",
+    "배열 포인터 추적"
+   ],
+   "summary": "실기 기출복원문제 5회 해설. 배열과 포인터 값 추적 같은 코드 실행 결과 문제가 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "주요 주제",
+     "points": [
+      "*(array+n) 형태의 배열 값 추적",
+      "문제별 해설로 오답 원인 정리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "포인터 배열 추적 문제를 표로 풀 수 있다"
+   ]
+  },
+  {
+   "id": "mock-1",
+   "series": "mock",
+   "no": 1,
+   "title": "모의고사 1회 — 문제지+해설",
+   "pages": 57,
+   "keywords": [
+    "럼바우 OMT",
+    "UDDI",
+    "SQL ORDER BY"
+   ],
+   "summary": "제한시간 2시간 30분, 100점 만점 실전 모의고사 1회. 럼바우 객체지향 분석 모형, 웹 서비스 레지스트리, SQL 정렬 문제 등이 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "구성",
+     "points": [
+      "문제지 6페이지 + 해설 51페이지",
+      "해설에서 객체지향 방법론 삼대장과 SELECT 기본 구조 정리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "제한시간 안에 풀고 채점했다"
+   ]
+  },
+  {
+   "id": "mock-2",
+   "series": "mock",
+   "no": 2,
+   "title": "모의고사 2회 — 문제지+해설",
+   "pages": 54,
+   "keywords": [
+    "오버로딩/오버라이딩",
+    "뷰 DROP RESTRICT",
+    "폭포수 모형",
+    "EAI Point-to-Point"
+   ],
+   "summary": "실전 모의고사 2회. Java 오버로딩·오버라이딩, 뷰 삭제 옵션, 개발 방법론, EAI 유형 문제가 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "구성",
+     "points": [
+      "문제지 6페이지 + 해설 48페이지",
+      "DROP VIEW RESTRICT/CASCADE 차이 정리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "제한시간 안에 풀고 채점했다"
+   ]
+  },
+  {
+   "id": "mock-3",
+   "series": "mock",
+   "no": 3,
+   "title": "모의고사 3회 — 문제지+해설",
+   "pages": 54,
+   "keywords": [
+    "빌드 자동화",
+    "LOC 계산",
+    "통합 구현"
+   ],
+   "summary": "실전 모의고사 3회. 빌드 자동화 도구 기능, LOC 개발 기간 계산, 통합 구현 용어 문제가 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "구성",
+     "points": [
+      "문제지 6페이지 + 해설 48페이지",
+      "LOC 계산 공식 적용 연습"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "제한시간 안에 풀고 채점했다"
+   ]
+  },
+  {
+   "id": "mock-4",
+   "series": "mock",
+   "no": 4,
+   "title": "모의고사 4회 — 문제지+해설",
+   "pages": 59,
+   "keywords": [
+    "캡슐화",
+    "UI 학습성",
+    "리눅스 cp 명령",
+    "Python filter"
+   ],
+   "summary": "실전 모의고사 4회. 객체지향 원리, UI 설계 원칙, UNIX/LINUX 명령어, Python 코드 문제가 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "구성",
+     "points": [
+      "문제지 6페이지 + 해설 53페이지",
+      "UI 설계 4원칙 암기법 정리"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "제한시간 안에 풀고 채점했다"
+   ]
+  },
+  {
+   "id": "mock-5",
+   "series": "mock",
+   "no": 5,
+   "title": "모의고사 5회 — 문제지+해설",
+   "pages": 57,
+   "keywords": [
+    "ARP/RARP",
+    "랜섬웨어",
+    "다형성",
+    "DHCP"
+   ],
+   "summary": "실전 모의고사 5회. ARP/RARP, 랜섬웨어, 다형성, DHCP 등 네트워크·보안·객체지향 문제가 포함돼 있다.",
+   "sections": [
+    {
+     "heading": "구성",
+     "points": [
+      "문제지 6페이지 + 해설 51페이지",
+      "ARP와 RARP 변환 방향 구분"
+     ]
+    }
+   ],
+   "checkpoints": [
+    "제한시간 안에 풀고 채점했다"
+   ]
+  }
+ ]
+}
